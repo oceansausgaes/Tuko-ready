@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeConnect Kenya - Trusted Domestic Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2E8B57, #228B22);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo::before {
+            content: "🏠";
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            background: #FF6B35;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #E55A2B;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2E8B57 0%, #228B22 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="white" stop-opacity="0.1"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient></defs><rect width="100" height="20" fill="url(%23a)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #FF6B35;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #E55A2B;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2E8B57;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2E8B57;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid #FF6B35;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        /* How it Works */
+        .how-it-works {
+            padding: 5rem 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #FF6B35;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        /* Features */
+        .features {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            color: #FF6B35;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        /* Mobile App Section */
+        .app-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #2E8B57, #228B22);
+            color: white;
+            text-align: center;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .app-button {
+            background: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .app-button:hover {
+            background: #555;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #FF6B35;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #FF6B35;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            text-align: center;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card, .step, .feature {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">HomeConnect Kenya</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#" class="cta-button" onclick="showModal('signup')">Join Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Trusted Home Services at Your Fingertips</h1>
+                <p>Connect with verified domestic service providers in Nairobi. From housekeeping to security, we've got you covered.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary" onclick="showModal('customer')">
+                        Find Service Providers 🔍
+                    </a>
+                    <a href="#" class="btn-secondary" onclick="showModal('provider')">Become a Provider</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">👩‍🏠</div>
+                    <h3>House Girls & Nannies</h3>
+                    <p>Experienced and trustworthy domestic helpers and childcare providers for your home.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Handymen</h3>
+                    <p>Skilled professionals for repairs, maintenance, and home improvement projects.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👕</div>
+                    <h3>Laundry Services</h3>
+                    <p>Professional cleaning and pressing services to keep your clothes fresh and clean.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👨‍🍳</div>
+                    <h3>Cooks</h3>
+                    <p>Talented chefs and cooks to prepare delicious meals for your family or events.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Security Guards</h3>
+                    <p>Trained security personnel to protect your property and ensure your safety.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌟</div>
+                    <h3>More Services</h3>
+                    <p>Gardeners, drivers, cleaners, and many other domestic service providers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Post Your Needs</h3>
+                    <p>Describe the service you need and your requirements through our platform.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get Matched</h3>
+                    <p>Our system matches you with verified service providers in your area.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Review & Select</h3>
+                    <p>View profiles, ratings, and reviews to choose the best provider for your needs.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get Service</h3>
+                    <p>Connect with your chosen provider and enjoy professional service delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose HomeConnect Kenya?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">✅</div>
+                    <h3>Verified Providers</h3>
+                    <p>All service providers undergo thorough background checks and verification processes.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Transparent Pricing</h3>
+                    <p>Clear, upfront pricing with no hidden fees. Pay securely through our platform.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Ratings & Reviews</h3>
+                    <p>Read genuine reviews from other customers to make informed decisions.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📞</div>
+                    <h3>24/7 Support</h3>
+                    <p>Our customer support team is available round the clock to assist you.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Quick Booking</h3>
+                    <p>Find and book service providers in minutes, not hours or days.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Insurance Coverage</h3>
+                    <p>All services are covered by our comprehensive insurance policy for your peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile App Section -->
+    <section class="app-section">
+        <div class="container">
+            <h2>Get Our Mobile App</h2>
+            <p>Access HomeConnect Kenya on the go with our mobile applications</p>
+            <div class="app-buttons">
+                <a href="#" class="app-button">
+                    <span>📱</span>
+                    <div>
+                        <div style="font-size: 0.8em;">Download on the</div>
+                        <div style="font-weight: bold;">Google Play</div>
+                    </div>
+                </a>
+                <a href="#" class="app-button">
+                    <span>🌐</span>
+                    <div>
+                        <div style="font-size: 0.8em;">Available on</div>
+                        <div style="font-weight: bold;">Web App</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HomeConnect Kenya</h3>
+                    <p>Connecting homes with trusted service providers across Nairobi and beyond.</p>
+                    <div style="margin-top: 1rem;">
+                        <p>📍 Nairobi, Kenya</p>
+                        <p>📞 +254 700 123 456</p>
+                        <p>✉️ info@homeconnectkenya.com</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>For Customers</h3>
+                    <a href="#">Find Services</a>
+                    <a href="#">How it Works</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Safety & Security</a>
+                    <a href="#">Customer Support</a>
+                </div>
+                <div class="footer-section">
+                    <h3>For Providers</h3>
+                    <a href="#">Become a Provider</a>
+                    <a href="#">Provider Guidelines</a>
+                    <a href="#">Earnings</a>
+                    <a href="#">Training Resources</a>
+                    <a href="#">Provider Support</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HomeConnect Kenya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for signup forms -->
+    <div id="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 2rem; border-radius: 10px; max-width: 500px; width: 90%; max-height: 80%; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 id="modal-title">Sign Up</h2>
+                <button onclick="hideModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <div id="modal-content">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showModal(type) {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const content = document.getElementById('modal-content');
+            
+            modal.style.display = 'flex';
+            
+            if (type === 'customer') {
+                title.textContent = 'Find Service Providers';
+                content.innerHTML = `
+                    <form style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="text" placeholder="Full Name" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <input type="email" placeholder="Email" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <input type="tel" placeholder="Phone Number" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <select style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                            <option>Select Service Needed</option>
+                            <option>House Girl/Nanny</option>
+                            <option>Handyman</option>
+                            <option>Laundry Service</option>
+                            <option>Cook</option>
+                            <option>Security Guard</option>
+                            <option>Other</option>
+                        </select>
+                        <textarea placeholder="Describe your requirements..." rows="4" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px; resize: vertical;"></textarea>
+                        <button type="submit" class="btn-primary" style="margin-top: 1rem;">Submit Request</button>
+                    </form>
+                `;
+            } else if (type === 'provider') {
+                title.textContent = 'Become a Service Provider';
+                content.innerHTML = `
+                    <form style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="text" placeholder="Full Name" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <input type="email" placeholder="Email" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <input type="tel" placeholder="Phone Number" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <select style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                            <option>Select Service You Provide</option>
+                            <option>House Girl/Nanny</option>
+                            <option>Handyman</option>
+                            <option>Laundry Service</option>
+                            <option>Cook</option>
+                            <option>Security Guard</option>
+                            <option>Multiple Services</option>
+                        </select>
+                        <input type="text" placeholder="Years of Experience" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <textarea placeholder="Tell us about your experience and skills..." rows="4" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px; resize: vertical;"></textarea>
+                        <button type="submit" class="btn-primary" style="margin-top: 1rem;">Apply as Provider</button>
+                    </form>
+                `;
+            } else if (type === 'signup') {
+                title.textContent = 'Join HomeConnect Kenya';
+                content.innerHTML = `
+                    <div style="text-align: center;">
+                        <p style="margin-bottom: 2rem;">Choose how you want to join our platform:</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <button onclick="showModal('customer')" class="btn-primary">I Need Services</button>
+                            <button onclick="showModal('provider')" class="btn-secondary" style="color: #2E8B57; border-color: #2E8B57;">I Provide Services</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        function hideModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('modal').onclick = function(e) {
+            if (e.target === this) {
+                hideModal();
+            }
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
